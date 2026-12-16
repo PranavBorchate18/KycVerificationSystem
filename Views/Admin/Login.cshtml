@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Admin Login"; }
+<div class="login-wrap"><div class="panel p-4 p-md-5">
+<div class="eyebrow">SECURE ACCESS</div><h1 class="page-title mb-2">Admin Login</h1><p class="text-secondary mb-4">Sign in to KYC Verification Management System.</p>
+@if (ViewBag.Error is string error) { <div class="alert alert-danger">@error</div> }
+<form asp-action="Login" method="post"><input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl"/>
+<div class="mb-3"><label class="form-label">Username</label><input class="form-control form-control-lg" name="username" required autocomplete="username"/></div>
+<div class="mb-4"><label class="form-label">Password</label><input class="form-control form-control-lg" type="password" name="password" required autocomplete="current-password"/></div>
+<button class="btn btn-primary btn-lg w-100">Login</button></form>
+<p class="small text-secondary mt-3 mb-0">Change the default admin password in appsettings.json or use environment variables before deployment.</p>
+</div></div>

@@ -1,0 +1,4 @@
+@model KycVerificationSystem.Models.KycVerificationHistory
+@{ ViewData["Title"] = "Verification Details"; }
+<div class="mb-4"><a asp-action="History">← Verification History</a><div class="eyebrow mt-3">RECORD #@Model.Id</div><h1 class="page-title">@Model.DocumentType</h1></div>
+<div class="panel p-4" style="max-width:850px"><dl class="row mb-0"><dt class="col-sm-4">Masked Document Number</dt><dd class="col-sm-8"><code>@Model.DocumentNumberMasked</code></dd><dt class="col-sm-4">Verification Status</dt><dd class="col-sm-8">@Model.VerificationStatus</dd><dt class="col-sm-4">Verification Result</dt><dd class="col-sm-8">@Model.VerificationResult</dd><dt class="col-sm-4">Source</dt><dd class="col-sm-8">@Model.VerificationSource</dd><dt class="col-sm-4">Verified By</dt><dd class="col-sm-8">@Model.VerifiedBy</dd><dt class="col-sm-4">Verified On</dt><dd class="col-sm-8">@Model.VerifiedOnUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm:ss")</dd></dl></div>

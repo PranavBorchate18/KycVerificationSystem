@@ -1,0 +1,8 @@
+@model DocumentCatalogItem
+@{ ViewData["Title"] = "Verify " + Model.Name; }
+<div class="mb-4"><a asp-controller="Home" asp-action="Index">← Dashboard</a><div class="eyebrow mt-3">DOCUMENT VERIFICATION</div><h1 class="page-title">@Model.Name</h1><p class="text-secondary">Enter the document number to submit a verification request.</p></div>
+@if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+<div class="row g-3"><div class="col-lg-7"><div class="panel p-4"><form asp-action="Verify" method="post"><input type="hidden" name="code" value="@Model.Code"/>
+<div class="mb-4"><label class="form-label">@Model.Name Number</label><input class="form-control form-control-lg" name="documentNumber" maxlength="80" required autocomplete="off" placeholder="Enter document number"/><div class="form-text">The complete number is sent to the configured verification provider but is not stored. Only a masked number is saved in the history table.</div></div>
+<button class="btn btn-primary btn-lg" type="submit">Verify Document</button> <a asp-controller="Home" asp-action="Index" class="btn btn-light btn-lg">Cancel</a></form></div></div>
+<div class="col-lg-5"><div class="panel p-4"><h5>Verification process</h5><ol class="mb-0"><li class="mb-2">Validate document number</li><li class="mb-2">Send request to provider adapter</li><li>Save status and result in the single history table</li></ol><div class="alert alert-info mt-3 mb-0 small">Demo provider is active. It does not perform a real government verification.</div></div></div></div>
